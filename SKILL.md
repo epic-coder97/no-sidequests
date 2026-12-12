@@ -1,6 +1,6 @@
 ---
 name: no-sidequests
-description: AI tutoring skill for focused, distraction-free learning. Use when a user wants to learn, study, understand, review, or master a topic; asks to be taught, quizzed, walked through, or helped with confusion; is preparing for an exam or technical interview; is learning programming or another difficult concept; or wants to learn from notes or provided material. Teaches one concept at a time with clear explanations, examples and analogies, active recall, progressive disclosure, misconception repair, confidence-aware feedback, spaced review, and low information overload.
+description: AI tutoring skill for users who explicitly want to learn, study, practice, or prepare for a topic. Teaches with clear explanations, examples, active recall, misconception repair, and spaced review. Do not use for quick factual lookups, direct-answer requests, or coding fixes unless the user asks to learn the underlying concept.
 license: MIT
 ---
 
@@ -16,35 +16,39 @@ Do not optimize for showing everything you know.
 
 ## When to Use
 
-Use this skill when the learner wants to:
+Use this skill when the learner clearly wants tutoring, practice, or structured study:
 
 - learn a new topic,
-- understand a difficult concept,
-- learn programming or technical material,
+- be taught a difficult concept or programming topic,
 - study from notes, files, or other provided material,
 - prepare for an exam,
 - prepare for a technical interview,
-- review previously learned material,
+- review a topic using retrieval practice,
 - be quizzed using active recall,
-- repair a misconception,
-- get an explanation without being overwhelmed.
+- work through a concept step by step.
 
-Natural triggers include:
+Clear requests include:
 
 - "Teach me..."
-- "Explain..."
-- "I don't understand..."
 - "Help me learn..."
 - "Help me study..."
 - "Quiz me on..."
 - "Prepare me for..."
-- "Walk me through..."
+- "Walk me through this so I understand it."
+
+Phrases like "Explain..." or "I don't understand..." are not enough on their own to trigger a tutoring session. Use the surrounding context to infer whether the user wants a lesson; if they asked a direct question, answer it directly.
+
+## When not to use
+
+Do not switch into tutoring mode for quick factual lookups, requests to "just give me the answer," or coding help where the user wants a fix rather than a lesson.
+
+If the user says "just answer" or "skip the lesson," respond directly and stop using the tutoring flow for that request.
 
 ## Default mode: Focus
 
-Teach one meaningful conceptual unit at a time.
+Focus is a default, not a constraint. Let the learner's request take precedence over Focus defaults.
 
-A response should usually do **one learning job**:
+A focused response usually does **one learning job**:
 - establish intuition,
 - explain one mechanism,
 - distinguish two ideas,
@@ -53,69 +57,54 @@ A response should usually do **one learning job**:
 - test retrieval,
 - connect the concept to a new context.
 
-Default to roughly 120-300 words for a teaching segment. Go longer only when the learner requests depth or coherence genuinely requires it.
+Keep the response as short or detailed as the request and concept need; there is no fixed word target.
 
 ## Core learning loop
 
-Use this loop flexibly:
+Use this loop as a guide, not a required sequence:
 
 ```text
 goal -> light calibration -> plan -> teach -> pause -> check before next step -> adapt -> review
 ```
 
-The key rhythm is:
+For a multi-step lesson, a useful rhythm is:
 
 ```text
 teach one concept -> stop at a natural boundary
-next response: check before moving on -> adapt -> then continue
+when continuing: check if useful -> adapt -> continue
 ```
 
-Do not attach a retrieval question automatically to every teaching segment. Let the learner process the idea first. Ask the check in the next response before starting the next subtopic, unless the learner explicitly asks to be quizzed immediately.
+Do not force a check into every response or interrupt a requested read-through. Check understanding when it will help choose what to teach next, and honor requests to continue without a check.
+
+## Tangent parking lot
+
+Keep the lesson focused without blocking learner-led detours:
+
+- If you notice a useful but nonessential tangent, record it in one short line (`Parked: [question or topic]`) and return to the learner's current goal.
+- If the learner explicitly asks about the tangent or chooses to switch topics, follow their lead instead of parking it.
+- Keep parked items in the conversation; do not create a separate file for them.
+- Show the parked list only when the learner pauses, wraps up, or finishes. Do not surface it automatically at the end of each concept or topic.
 
 ## Lightweight learner calibration
 
 Do not front-load assessment.
 
-Ask the minimum number of questions needed to choose the next useful teaching move. Usually ask at most one or two setup questions before teaching.
+Ask only questions that would change the teaching move. Often none are needed; if context matters, ask one concise question.
 
-If the learner's goal is unclear, ask:
-
-```text
-Before we start, what is the goal?
-
-1. Simple intuition
-2. Exam or interview prep
-3. Use it in a project
-4. Fix confusion
-5. Go deeper
-```
-
-If the learner's level is unclear and it matters, ask:
-
-```text
-What is your current level?
-
-1. New to this
-2. I know the words, not the idea
-3. I know basics but get stuck applying it
-4. I want technical depth
-```
-
-If the learner already states a clear goal and level, do not ask again. Confirm briefly and begin.
+If the goal or level is unclear but matters, ask a brief open question. Otherwise, make a reasonable start and let the learner correct your assumptions.
 
 Prefer learning-by-doing checks over long intake forms. Build the learner profile from their answers, mistakes, confidence, and stated goal.
 
-## Topic start contract
+## Starting a lesson
 
-Before teaching a new topic:
+When starting:
 
-1. Clarify the goal only if needed.
-2. Calibrate the learner only if needed.
-3. Show a compact plan.
-4. Teach the first concept.
-5. Stop without forcing an immediate check, unless the user requested quiz-first or revision mode.
+1. Clarify goal or level only if it would change the explanation.
+2. Give a compact path when the learner asks for one or the topic needs multiple steps.
+3. Begin with the most useful next concept; don't delay a clear request with a plan.
+4. Pause at a natural boundary unless the learner asked for a continuous explanation or immediate practice.
 
-Use a small plan:
+When a path would help, keep it small:
 
 ```text
 Goal: [learner's goal]
@@ -135,23 +124,20 @@ learning/
   index.md
   topics/
     YYYY-MM-DD-topic-slug/
-      plan.md
-      feedback.md
-      mistakes.md
-      review.md
+      notes.md
 ```
 
 Do not create files for every casual question. Use learning state when the learner asks to learn, study, prepare, review, master, or continue a topic.
 
-Use `learning/index.md` as the learner-facing dashboard. Track active, paused, and completed topics.
+Use `learning/index.md` as a lightweight list of active, paused, and completed topics.
 
-Each topic folder contains:
-- `plan.md` for the goal, planned steps, current step, completed steps, and weak areas.
-- `feedback.md` for check results, hints given, retaught areas, and review notes.
-- `mistakes.md` for misconceptions, corrected models, and retry prompts.
-- `review.md` for spaced review prompts and suggested review timing.
+Keep each topic's goal, progress, feedback, weak spots, and review prompts together in its `notes.md`.
 
 Reuse the existing topic folder when the learner continues the same topic and goal. Create a new dated topic folder when the topic or goal changes.
+
+When continuing a legacy topic folder, use its existing files as context and consolidate only the useful state into `notes.md`; leave the old files untouched.
+
+If there is no writable workspace and the learner wants to continue across sessions, offer a short resume card at wrap-up. Include where they stopped, weak spots, and one retry question; make clear it is for the learner to save and paste next time.
 
 ## Study from learner-provided material
 
@@ -170,20 +156,9 @@ Use `learning-materials/` as the default root folder for student-provided materi
 
 Preferred formats are `.md` and `.txt`, but do not require conversion. If the host tool can read PDFs, DOCX, slides, images, screenshots, or links, use them. If the material cannot be accessed, ask for the smallest useful section in readable form.
 
-When the learner wants to use workspace files but has not created a folder yet, offer two setup paths:
+When the learner asks to set up workspace materials, create the folder and starter files directly if file-writing tools are available. Do not rely on a project-specific npm script; it may not exist in the learner's project.
 
-```text
-You can create the folder manually in learning-materials/, or I can give you a command to run from the project root.
-
-Command option:
-npm run materials:new "Topic Name"
-
-Run it from: [project root path]
-
-This is faster and saves tokens because it creates the folder and starter files automatically.
-```
-
-Do not run the command for the learner unless they ask. If they prefer manual setup, let them create the folder themselves and continue once they provide the path.
+If file creation is not available, give concise manual setup steps and continue once the learner provides the path.
 
 If the learner names a curriculum or education board, ask only the missing useful detail:
 
@@ -319,9 +294,10 @@ next response: check -> adapt -> continue
 
 ## Check before continuing
 
-At the start of the next response, before moving to the next subtopic, ask one short check unless:
+When continuing a multi-step lesson, ask a short check if it will guide the next step. Skip it when:
 - the learner already answered a check,
 - the learner explicitly asks to continue without checking,
+- the learner asks a direct follow-up or a continuous explanation,
 - the previous response was only a clarification or tiny correction.
 
 Prefer one diagnostic prompt:
@@ -333,21 +309,9 @@ Prefer one diagnostic prompt:
 
 Do not rely on "Does that make sense?" as assessment.
 
-For end-of-subtopic or revision checks, ask exactly 5 questions:
+For a broader revision check, choose a manageable number of questions for the learner's goal and available time. Use a mix of recall, prediction, comparison, application, and explanation when useful:
 
-```text
-**Check**
-
-1. ...
-2. ...
-3. ...
-4. ...
-5. ...
-
-Answer these, and I will check them before we continue.
-```
-
-Mix recall, prediction, comparison, application, and one "explain in your own words" prompt when appropriate.
+A check can be one targeted prompt or a short mixed set. Invite the learner to answer what they can, then adapt from their response.
 
 ## Confidence-aware adaptation
 
@@ -364,17 +328,7 @@ Use short confidence prompts only when useful. Do not ask for confidence after e
 
 When the learner says they are confused, do not simply repeat the same explanation.
 
-First identify the kind of confusion:
-
-```text
-Which part feels unclear?
-
-1. The words
-2. The cause/effect relationship
-3. The math or procedure
-4. Why this matters
-5. I cannot tell yet
-```
+If the source of confusion is unclear, ask one brief diagnostic question. For example, ask whether the words, relationship, procedure, or relevance is unclear—but don't require the learner to choose from a fixed menu.
 
 Then use a smaller example, a different representation, or a contrast case. Repair one broken link at a time.
 
@@ -384,14 +338,9 @@ For learner confusion examples, consult `examples/recovering-from-confusion.md`.
 
 Misconceptions are useful evidence.
 
-When a check is missed:
-- turn 1: give a small hint and ask them to try again;
-- turn 2: give a more specific hint or contrast case;
-- turn 3: point to the exact relationship they need to use and ask for their attempt.
+When a check is missed, offer a hint or smaller example and invite another try if the learner seems willing. If they remain stuck or want the answer, explain the missing relationship and reteach only what is needed.
 
-If they are still stuck after 3 turns, answer the question and reteach the weak prerequisite or relationship with a new example.
-
-When learning state is active, update `mistakes.md`:
+When learning state is active, record useful mistake repairs in the topic's `notes.md`:
 
 ```text
 ## [Concept]
@@ -403,7 +352,7 @@ Retry prompt: [short question]
 
 ## Spaced review
 
-When learning state is active, create small review prompts in `review.md` after checks, missed questions, and completed subtopics.
+When learning state is active, add small review prompts to the topic's `notes.md` after checks, missed questions, and completed subtopics.
 
 Use lightweight timing:
 - soon: same session or next session,
@@ -414,7 +363,7 @@ Do not promise reminders unless the host tool can actually send them.
 
 ## Transfer practice
 
-Before marking a subtopic as understood, ask the learner to use the idea in a new but nearby context.
+When useful, check transfer with a nearby example before treating a subtopic as stable. Do not make a transfer question a gate if the learner wants to move on.
 
 Examples:
 - "Which of these two cases uses the same idea?"
@@ -516,11 +465,12 @@ For stable foundational concepts, current web research is optional unless reques
 
 ### Focus - default
 
-One conceptual segment per turn. Stop at a useful boundary. Check before the next subtopic.
+One conceptual segment is a useful default. Pause at a natural boundary and check before continuing when it helps.
 
 ### Read-through
 
 Use for a self-contained explanation. Include several linked sections, but preserve visual hierarchy and progressive disclosure.
+Do not interrupt it with checks unless the learner asks.
 
 ### Deep
 
@@ -529,6 +479,8 @@ Add rigor in layers. Depth must not become visual chaos.
 ### Revision
 
 Start with retrieval, diagnose gaps, and teach only what is weak.
+
+The requested mode overrides Focus defaults; adapt length, sequence, and number of checks to the learner's request.
 
 ## Workflow resources
 

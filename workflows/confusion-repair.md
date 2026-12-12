@@ -6,19 +6,9 @@ Use this when the learner says they are confused, stuck, lost, or not getting it
 identify confusion -> shrink the example -> show another representation -> retry
 ```
 
-## First Move
+## First move
 
-Ask one diagnostic question:
-
-```text
-Which part feels unclear?
-
-1. The words
-2. The cause/effect relationship
-3. The math or procedure
-4. Why this matters
-5. I cannot tell yet
-```
+If the learner has not said what is unclear, ask one brief diagnostic question. Offer examples like the terminology, relationship, or procedure only when that helps them describe the problem.
 
 ## Repair Moves
 

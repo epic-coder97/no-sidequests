@@ -6,7 +6,7 @@
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-compatible-brightgreen.svg)](https://agentskills.io/)
 [![skills.sh](https://skills.sh/b/epic-coder97/no-sidequests)](https://skills.sh/epic-coder97/no-sidequests)
 
-**No Sidequests** turns your AI coding assistant into a focused tutor that teaches one concept at a time.
+**No Sidequests** turns your AI coding assistant into a focused tutor that teaches one concept at a time by default and parks its own tangents.
 
 It is an open-source **AI tutoring skill** for focused learning, programming and technical learning, difficult concepts, active recall, exam preparation, technical interview preparation, and distraction-free learning with AI.
 
@@ -16,10 +16,12 @@ Install with Agent Skills:
 npx skills add epic-coder97/no-sidequests
 ```
 
-No Sidequests keeps the AI learning assistant calm: less information dumping, better examples, progressive disclosure, misconception repair, confidence-aware feedback, and spaced review.
+No Sidequests is an AI learning assistant that keeps tutoring focused without blocking learner-led detours: less information dumping, better examples, misconception repair, confidence-aware feedback, and spaced review.
+
+Use it when you want to learn or practice. For a quick lookup, direct answer, or code fix, ask normally; say "skip the lesson" to bypass tutoring.
 
 ```text
-goal -> light calibration -> teach one idea -> pause -> check before next step -> adapt -> review
+goal -> teach at the requested depth -> park tutor tangents -> check when useful -> adapt
 ```
 
 GitHub: https://github.com/epic-coder97/no-sidequests  
@@ -34,10 +36,11 @@ It does not teach a specific subject. Instead, it changes **how the AI teaches a
 The skill asks the AI to:
 
 - explain one meaningful idea at a time,
-- avoid unnecessary side topics,
+- park tutor-generated side topics and return to the lesson,
+- follow the learner when they deliberately change topics,
 - use small diagrams when structure matters,
 - map analogies carefully,
-- ask checks before moving to the next subtopic,
+- check understanding when it helps choose the next step,
 - adapt to mistakes and low confidence,
 - track weak areas during longer learning sessions.
 
@@ -74,22 +77,9 @@ No Sidequests tells the AI to optimize for **comprehension before coverage**.
 
 No Sidequests uses learning methods from instructional design, cognitive psychology, and expert teaching practice.
 
-### Lightweight learner calibration
+### Minimal calibration
 
-The AI does not ask a long intake form.
-
-It asks only what is needed:
-
-```text
-What is the goal?
-1. Simple intuition
-2. Exam or interview prep
-3. Use it in a project
-4. Fix confusion
-5. Go deeper
-```
-
-If the student already gave enough context, the AI starts teaching.
+The AI asks a brief clarifying question only when the answer would change how it teaches. Clear requests start directly; quick lookups and fix-it requests do not become lessons unless the user asks.
 
 ### Progressive disclosure
 
@@ -103,17 +93,19 @@ first mental model -> key mechanism -> worked example -> practice -> review
 
 ### Active recall
 
-The AI checks understanding before moving forward.
+The AI checks understanding when a question will help it choose what to teach next.
 
-The default rhythm is calm:
+In a multi-step lesson, a useful rhythm is:
 
 ```text
-Response 1: teach one concept and pause
-Response 2: check understanding before the next subtopic
-Response 3: adapt and continue
+teach -> pause at a natural boundary -> check when useful -> adapt
 ```
 
-This avoids turning every explanation into an immediate quiz.
+Read-throughs and direct-answer requests are not interrupted with forced quizzes.
+
+### Tangent parking lot
+
+When the tutor notices an interesting but nonessential tangent, it records a one-line `Parked: ...` note and returns to the learner's goal. If the learner chooses the detour, the tutor follows. Parked items appear at wrap-up, not after every segment.
 
 ### Misconception repair
 
@@ -144,23 +136,21 @@ learning/
   index.md
   topics/
     YYYY-MM-DD-topic/
-      plan.md
-      feedback.md
-      mistakes.md
-      review.md
+      notes.md
 ```
 
-This helps the student revisit weak areas instead of rereading everything.
+Each topic keeps its goal, progress, weak spots, and review prompts in one `notes.md`. In plain chat, the AI can offer a short resume card at wrap-up for the student to save and paste next time.
 
 ## Key Features
 
 - AI tutoring skill for focused learning
 - Works with Codex, Claude Code, OpenCode, Gemini CLI, and Cursor
-- Active recall checks before moving to the next subtopic
+- Active recall checks when useful
+- A tangent parking lot that keeps focus without blocking learner-led detours
 - Progressive disclosure instead of information dumping
 - Accurate analogies with explicit limits
 - Confusion repair workflow
-- Mistake journal for repeated misconceptions
+- Weak-spot notes and retry prompts in one topic file
 - Spaced review prompts for longer learning sessions
 - Study from a broad topic or from files in `learning-materials/`
 - Material-folder scaffolding for chapters, notes, and question sets
@@ -226,9 +216,9 @@ learning-materials/
     exam-questions.md
 ```
 
-When material is provided, No Sidequests treats it as the primary source, maps the topic like an expert teacher, plans analogies and examples, predicts likely misconceptions, and then teaches one concept at a time.
+When material is provided, No Sidequests treats it as the primary source, maps what matters, and starts with one idea at a time unless the learner asks for a broader explanation.
 
-You can create the folder manually, or use the helper command from the project root.
+The assistant can create the folder and starter files when asked. In a checkout of this repository, you can also use its helper command:
 
 Command option:
 
@@ -236,7 +226,7 @@ Command option:
 npm run materials:new "CBSE Class 10 Science"
 ```
 
-Run it from the root of this project, the same folder that contains `package.json`:
+Run it from this repository's root, the folder that contains `package.json`:
 
 ```text
 no-sidequests/
@@ -255,7 +245,7 @@ learning-materials/
 
 If a student only has a broad topic, that still works. No Sidequests should not force the learner to provide files before starting.
 
-The command is optional, but faster. It also saves tokens because the AI does not need to walk the student through creating each file by hand.
+That command is specific to this repository; a skill-only installation does not add it to another project's `package.json`.
 
 ## Install
 
@@ -329,11 +319,11 @@ git clone https://github.com/epic-coder97/no-sidequests.git ~/.claude/skills/no-
 
 ### Focus
 
-The default mode. Teach one concept, pause, check before moving on, and adapt.
+The default style: focus on one idea, pause at a natural boundary, and check when useful. The learner's requested mode takes precedence.
 
 ### Read-through
 
-A more continuous explanation when the learner wants to read through a topic without stopping after every segment.
+A continuous explanation without forced checks between segments.
 
 ### Deep
 
@@ -438,7 +428,7 @@ An AI tutoring skill is a set of instructions and resources that changes how an 
 
 ### How does No Sidequests help students learn?
 
-It reduces cognitive overload. The AI teaches one idea at a time, pauses, checks understanding before the next subtopic, repairs misconceptions, and creates review prompts for longer study sessions.
+It reduces cognitive overload. The AI focuses on one idea by default, checks understanding when useful, repairs misconceptions, and creates review prompts for longer study sessions.
 
 ### Does No Sidequests work with Codex?
 
@@ -493,4 +483,4 @@ No Sidequests is released under the [MIT License](LICENSE).
 - [Gemini CLI Agent Skills](https://github.com/google-gemini/gemini-cli/tree/main/docs)
 - [Cursor](https://cursor.com/)
 
-**No Sidequests**: learn one concept at a time.
+**No Sidequests**: stay focused, park tutor tangents, and follow the learner's lead.

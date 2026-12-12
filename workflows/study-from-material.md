@@ -3,8 +3,8 @@
 Use this when the learner provides source material, a folder, pasted text, a link, textbook, syllabus, board, grade, chapter, or exam source.
 
 ```text
-source -> teacher analysis -> short source map -> learning path -> teach one concept -> pause
-next response: check from source -> adapt -> continue
+inspect source -> map what matters -> teach at requested depth
+check or pause when useful -> adapt
 ```
 
 ## Source Intake
@@ -19,15 +19,7 @@ Accept the easiest form the learner has:
 
 Do not require `.md`. Prefer `.md` or `.txt` only when the learner asks where to put material.
 
-If the learner mentions a curriculum but gives no source, ask one light question:
-
-```text
-Do you want to follow a specific source?
-
-1. I will provide a file or folder
-2. Use the standard textbook or syllabus
-3. Start from the broad topic
-```
+If the learner mentions a curriculum but gives no source, ask what source they want only if it would change the lesson. Otherwise, make a reasonable start and invite correction.
 
 ## Source Rules
 
@@ -54,16 +46,15 @@ Before teaching, analyze the source like an expert teacher:
 
 Most of this is planning context. Show only a short source map to the learner.
 
-## Student-Facing Start
+## Optional student-facing source map
 
+Show a source map when it helps orient the learner:
 ```text
 I found these parts:
 
-1. [section]
-2. [section]
-3. [section]
+[relevant sections]
 
 We will start with [first concept] because [short reason].
 ```
 
-Then teach one concept and pause.
+Then teach at the requested depth. Pause or check understanding when it helps.

@@ -8,22 +8,10 @@ retrieve first -> diagnose -> reteach weak links -> retry -> spaced review
 
 ## Rules
 
-- Start with retrieval, not a fresh lecture.
-- Ask exactly 5 questions for a full check.
-- Mix recall, prediction, comparison, application, and explanation.
+- Usually start with retrieval rather than a fresh lecture.
+- Choose the number and type of questions to fit the learner's goal and available time.
+- Mix recall, prediction, comparison, application, and explanation when useful.
 - Reteach only weak areas.
 - Record repeated mistakes when learning state is active.
 
-## Check Pattern
-
-```text
-**Check**
-
-1. [recall]
-2. [prediction]
-3. [comparison]
-4. [application]
-5. [explain in your own words]
-
-Answer these, and I will check them before we continue.
-```
+Use a single diagnostic prompt for a quick review or a short set for a broader check. Adapt after the learner responds.

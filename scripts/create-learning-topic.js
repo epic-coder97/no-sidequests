@@ -27,67 +27,48 @@ function createLearningTopic({
 
   fs.mkdirSync(topicPath, { recursive: true });
 
-  fs.writeFileSync(
-    path.join(learningPath, "index.md"),
-    `# Learning Index
+  const indexPath = path.join(learningPath, "index.md");
+  const indexEntry = `- ${slug}: in progress -> learning/topics/${date}-${slug}/`;
+  let index = fs.existsSync(indexPath)
+    ? fs.readFileSync(indexPath, "utf8")
+    : "# Learning Index\n\nTopics:\n";
 
-Active topic: ${slug}
+  if (/^Active topic: .*/m.test(index)) {
+    index = index.replace(/^Active topic: .*/m, `Active topic: ${slug}`);
+  } else {
+    index = `${index.trimEnd()}\n\nActive topic: ${slug}\n`;
+  }
+  if (!/^Topics:/m.test(index)) {
+    index = `${index.trimEnd()}\n\nTopics:\n`;
+  }
+  if (!index.includes(indexEntry)) {
+    index = `${index.trimEnd()}\n${indexEntry}\n`;
+  }
+  fs.writeFileSync(indexPath, index);
 
-Topics:
-- ${slug}: in progress -> learning/topics/${date}-${slug}/
-`
-  );
+  const notesPath = path.join(topicPath, "notes.md");
+  if (!fs.existsSync(notesPath)) {
+    fs.writeFileSync(
+      notesPath,
+      `# ${topic}
 
-  fs.writeFileSync(
-    path.join(topicPath, "plan.md"),
-    `# Learning Plan
-
-Topic: ${topic}
 Goal: ${goal}
 
-Progress:
-- [ ] First mental model
-- [ ] Key mechanism
-- [ ] Worked example
-- [ ] Check before next subtopic
-- [ ] Review
+## Progress
 
 Current step: First mental model
-Weak areas: none yet
-`
-  );
+Completed: none yet
 
-  fs.writeFileSync(
-    path.join(topicPath, "feedback.md"),
-    `# Learning Feedback
+## Feedback and weak spots
 
-Goal: ${goal}
+- None yet
 
-Latest check:
-- No check yet
+## Review prompts
 
-Review notes:
 - None yet
 `
-  );
-
-  fs.writeFileSync(
-    path.join(topicPath, "mistakes.md"),
-    `# Mistake Journal
-
-Misconceptions noticed:
-- None yet
-`
-  );
-
-  fs.writeFileSync(
-    path.join(topicPath, "review.md"),
-    `# Spaced Review
-
-Review soon:
-- No review prompts yet
-`
-  );
+    );
+  }
 
   return {
     slug,

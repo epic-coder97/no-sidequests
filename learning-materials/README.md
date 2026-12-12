@@ -48,4 +48,4 @@ Run this from the folder that contains `package.json`:
 npm run materials:new "CBSE Class 10 Science"
 ```
 
-This is faster and saves tokens because it creates the folder and starter files automatically.
+This helper is specific to a checkout of the No Sidequests repository. With a skill-only installation, ask the assistant to create the folder or follow manual setup steps.

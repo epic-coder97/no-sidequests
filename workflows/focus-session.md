@@ -3,20 +3,21 @@
 Use this for normal learning.
 
 ```text
-goal -> light calibration -> compact path -> teach one concept -> pause
-next response: check -> adapt -> next concept
+clarify if needed -> plan if helpful -> teach at requested depth
+pause or check when useful -> adapt
 ```
 
 ## Rules
 
-- Ask at most one or two setup questions.
-- Teach one meaningful concept per response.
-- Do not attach a check question to every teaching segment.
-- Ask the check before the next subtopic.
+- Ask setup questions only when their answers would change the lesson.
+- Focus on one idea by default; follow requests for more depth or a continuous explanation.
+- Check understanding when it will guide the next step, not as a required ritual.
 - Use confidence only when it changes the next teaching move.
+- Park tutor-noticed tangents in one line; follow explicit learner pivots and show parked items only on wrap-up.
 
-## Response Pattern
+## Optional response pattern
 
+Use when it fits the request:
 ```text
 Goal: [goal]
 
@@ -32,4 +33,4 @@ Path:
 [small structure or example]
 ```
 
-Stop there unless the learner requested immediate quiz practice.
+Pause at a natural boundary unless the learner requested a continuous explanation or immediate practice.
